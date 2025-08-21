@@ -1,0 +1,100 @@
+<section id="install" class="installation">
+    <div class="container">
+        <h2 class="section-title">Quick Installation</h2>
+        <div class="install-container">
+            <div class="install-steps">
+                <div class="install-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Install Globally</h3>
+                        <p>Install Domain Dash CLI globally via npm for system-wide access</p>
+                        <div class="code-block" onclick="copyToClipboard('npm install -g domain-dash-cli')">
+                            npm install -g domain-dash-cli
+                            <div class="copy-indicator">Click to copy</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="install-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Add Domains</h3>
+                        <p>Add domains to monitor with multiple extensions</p>
+                        <div class="code-block" onclick="copyToClipboard('domain-dash add mycompany -e .com,.org,.io')">
+                            domain-dash add mycompany -e .com,.org,.io
+                            <div class="copy-indicator">Click to copy</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="install-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Start Monitoring</h3>
+                        <p>Launch the interactive dashboard or start background monitoring</p>
+                        <div class="code-block" onclick="copyToClipboard('domain-dash dashboard')">
+                            domain-dash dashboard
+                            <div class="copy-indicator">Click to copy</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="install-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Background Service</h3>
+                        <p>Set up continuous monitoring with automatic notifications</p>
+                        <div class="code-block" onclick="copyToClipboard('domain-dash watch --interval 5')">
+                            domain-dash watch --interval 5
+                            <div class="copy-indicator">Click to copy</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-preview">
+                <div class="code-header">
+                    <span>📦 Installation Commands</span>
+                    <button class="copy-all-btn" onclick="copyAllCommands()">Copy All</button>
+                </div>
+                <div class="code-content" id="installation-commands">
+                    <div class="command-section">
+                        <div class="comment"># Install Domain Dash CLI</div>
+                        <div class="command">npm install -g domain-dash-cli</div>
+                    </div>
+                    <br>
+                    <div class="command-section">
+                        <div class="comment"># Verify installation</div>
+                        <div class="command">domain-dash --version</div>
+                    </div>
+                    <br>
+                    <div class="command-section">
+                        <div class="comment"># Add domains to monitor</div>
+                        <div class="command">domain-dash add mycompany -e .com,.org,.io,.net</div>
+                        <div class="command">domain-dash add startupname -e .com,.ai</div>
+                    </div>
+                    <br>
+                    <div class="command-section">
+                        <div class="comment"># Quick check</div>
+                        <div class="command">domain-dash check</div>
+                    </div>
+                    <br>
+                    <div class="command-section">
+                        <div class="comment"># Launch interactive dashboard</div>
+                        <div class="command">domain-dash dashboard</div>
+                    </div>
+                    <br>
+                    <div class="command-section">
+                        <div class="comment"># Start background monitoring</div>
+                        <div class="command">domain-dash watch --interval 5 --notify</div>
+                    </div>
+                    <br>
+                    <div class="command-section">
+                        <div class="comment"># Export results to CSV</div>
+                        <div class="command">domain-dash export --format csv --output domains.csv</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

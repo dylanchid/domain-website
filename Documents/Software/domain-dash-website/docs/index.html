@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - Domain Dash CLI</title>
+    <meta name="description" content="Complete documentation for Domain Dash CLI - Professional domain monitoring tool">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo"><a href="../index.html">Domain Dash</a></div>
+            <ul class="nav-links">
+                <li><a href="../index.html#features">Features</a></li>
+                <li><a href="../index.html#install">Install</a></li>
+                <li><a href="../index.html#demo">Demo</a></li>
+                <li><a href="index.html" class="active">Docs</a></li>
+                <li><a href="https://github.com/yourusername/domain-dash-cli" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="docs-main">
+        <div class="container">
+            <div class="docs-layout">
+                <aside class="docs-sidebar">
+                    <nav class="docs-nav">
+                        <h3>Getting Started</h3>
+                        <ul>
+                            <li><a href="#installation">Installation</a></li>
+                            <li><a href="#quick-start">Quick Start</a></li>
+                            <li><a href="#configuration">Configuration</a></li>
+                        </ul>
+                        
+                        <h3>Commands</h3>
+                        <ul>
+                            <li><a href="#add">add</a></li>
+                            <li><a href="#check">check</a></li>
+                            <li><a href="#watch">watch</a></li>
+                            <li><a href="#dashboard">dashboard</a></li>
+                            <li><a href="#list">list</a></li>
+                            <li><a href="#remove">remove</a></li>
+                        </ul>
+                        
+                        <h3>Advanced</h3>
+                        <ul>
+                            <li><a href="#api">API Reference</a></li>
+                            <li><a href="#troubleshooting">Troubleshooting</a></li>
+                            <li><a href="#examples">Examples</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+                
+                <div class="docs-content">
+                    <div class="docs-header">
+                        <h1>Domain Dash CLI Documentation</h1>
+                        <p class="docs-intro">Complete guide to using Domain Dash CLI for professional domain monitoring</p>
+                    </div>
+
+                    <section id="installation" class="docs-section">
+                        <h2>Installation</h2>
+                        <p>Install Domain Dash CLI globally via npm:</p>
+                        <div class="code-block">
+                            <pre><code>npm install -g domain-dash-cli</code></pre>
+                        </div>
+                        
+                        <h3>Requirements</h3>
+                        <ul>
+                            <li>Node.js 16.x or later</li>
+                            <li>npm 8.x or later</li>
+                            <li>Terminal with 256 color support (recommended)</li>
+                        </ul>
+                    </section>
+
+                    <section id="quick-start" class="docs-section">
+                        <h2>Quick Start</h2>
+                        <p>Get started with Domain Dash in under a minute:</p>
+                        
+                        <div class="code-block">
+                            <pre><code># Add a domain to monitor
+domain-dash add mycompany -e .com,.org,.io
+
+# Check domain availability
+domain-dash check
+
+# Start interactive dashboard
+domain-dash dashboard
+
+# Watch for changes
+domain-dash watch --interval 5</code></pre>
+                        </div>
+                    </section>
+
+                    <section id="configuration" class="docs-section">
+                        <h2>Configuration</h2>
+                        <p>Domain Dash supports various configuration options:</p>
+                        
+                        <h3>Environment Variables</h3>
+                        <div class="code-block">
+                            <pre><code># Set custom config directory
+export DOMAIN_DASH_CONFIG_DIR=~/.config/domain-dash
+
+# Enable debug mode
+export DOMAIN_DASH_DEBUG=true
+
+# Set custom providers
+export DOMAIN_DASH_PROVIDERS=rdap,whois</code></pre>
+                        </div>
+                    </section>
+
+                    <section id="commands" class="docs-section">
+                        <h2>Commands Reference</h2>
+                        
+                        <div id="add" class="command-section">
+                            <h3>domain-dash add</h3>
+                            <p>Add domains to your monitoring list</p>
+                            <div class="code-block">
+                                <pre><code>domain-dash add &lt;domain&gt; [options]
+
+Options:
+  -e, --extensions &lt;list&gt;    Comma-separated list of extensions (.com,.org,.io)
+  -p, --providers &lt;list&gt;     Specific providers to use (rdap,whois,dns)
+  -i, --interval &lt;minutes&gt;   Check interval in minutes (default: 10)
+
+Examples:
+  domain-dash add mycompany -e .com,.org,.io
+  domain-dash add startup -e .com -p rdap,whois
+  domain-dash add project -e .dev,.app -i 5</code></pre>
+                            </div>
+                        </div>
+
+                        <div id="check" class="command-section">
+                            <h3>domain-dash check</h3>
+                            <p>Check availability of monitored domains</p>
+                            <div class="code-block">
+                                <pre><code>domain-dash check [domain] [options]
+
+Options:
+  -f, --format &lt;type&gt;        Output format (table,json,csv)
+  -p, --providers &lt;list&gt;     Providers to use for checking
+  --timeout &lt;seconds&gt;        Request timeout (default: 10)
+
+Examples:
+  domain-dash check                    # Check all domains
+  domain-dash check mycompany          # Check specific domain
+  domain-dash check -f json            # Output as JSON
+  domain-dash check -p rdap,whois      # Use specific providers</code></pre>
+                            </div>
+                        </div>
+
+                        <div id="dashboard" class="command-section">
+                            <h3>domain-dash dashboard</h3>
+                            <p>Launch the interactive TUI dashboard</p>
+                            <div class="code-block">
+                                <pre><code>domain-dash dashboard [options]
+
+Options:
+  --refresh &lt;seconds&gt;         Auto-refresh interval (default: 30)
+  --theme &lt;name&gt;             UI theme (dark,light,blue)
+
+Examples:
+  domain-dash dashboard                # Launch with default settings
+  domain-dash dashboard --refresh 10  # Refresh every 10 seconds
+  domain-dash dashboard --theme blue   # Use blue theme</code></pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="docs-footer">
+                        <p>Need help? Check our <a href="#troubleshooting">troubleshooting guide</a> or <a href="https://github.com/yourusername/domain-dash-cli/issues" target="_blank">open an issue</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .docs-main {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .docs-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 40px;
+            padding: 40px 0;
+        }
+
+        .docs-sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 30px;
+        }
+
+        .docs-nav h3 {
+            color: var(--primary-blue);
+            font-size: 18px;
+            margin: 0 0 15px 0;
+            font-weight: 600;
+        }
+
+        .docs-nav h3:not(:first-child) {
+            margin-top: 30px;
+        }
+
+        .docs-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .docs-nav li {
+            margin-bottom: 8px;
+        }
+
+        .docs-nav a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: block;
+            transition: all 0.2s ease;
+        }
+
+        .docs-nav a:hover,
+        .docs-nav a.active {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--primary-blue);
+        }
+
+        .docs-content {
+            max-width: none;
+        }
+
+        .docs-header {
+            margin-bottom: 50px;
+        }
+
+        .docs-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .docs-intro {
+            font-size: 20px;
+            color: var(--text-gray);
+            margin: 0;
+        }
+
+        .docs-section {
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .docs-section:last-child {
+            border-bottom: none;
+        }
+
+        .docs-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--text-white);
+        }
+
+        .docs-section h3 {
+            font-size: 24px;
+            margin: 30px 0 15px 0;
+            color: var(--primary-blue);
+        }
+
+        .docs-section p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .docs-section ul {
+            color: var(--text-gray);
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .docs-section li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .command-section {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .command-section h3 {
+            margin-top: 0;
+            font-family: var(--font-mono);
+            font-size: 20px;
+        }
+
+        .code-block {
+            background: #0a0a0a;
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-white);
+        }
+
+        .code-block code {
+            color: var(--primary-blue);
+        }
+
+        .docs-footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .docs-footer p {
+            color: var(--text-dark-gray);
+            font-size: 14px;
+        }
+
+        .docs-footer a {
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .docs-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .docs-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .docs-sidebar {
+                position: static;
+                order: 2;
+            }
+
+            .docs-header h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</body>
+</html>

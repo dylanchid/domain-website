@@ -1,0 +1,34 @@
+{
+  "name": "domain-dash-website",
+  "version": "1.0.0",
+  "description": "Professional website for Domain Dash CLI tool",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "dev:node": "npx http-server -p 8000 -c-1",
+    "build": "echo 'Static site - no build required'",
+    "lint": "echo 'Linting HTML, CSS, and JS files...'",
+    "deploy": "echo 'Deploy to your hosting provider'",
+    "test": "echo 'Run browser compatibility tests'"
+  },
+  "keywords": [
+    "domain",
+    "monitoring",
+    "cli",
+    "website",
+    "static"
+  ],
+  "author": "Domain Dash Team",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/domain-dash-website"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/domain-dash-cli/issues"
+  },
+  "homepage": "https://domain-dash.dev"
+}

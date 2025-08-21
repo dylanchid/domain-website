@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0f0f;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#1a1a2e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#16213e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0099cc;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="600" fill="url(#bgGrad)"/>
+  
+  <!-- Grid pattern -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,212,255,0.1)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="600" fill="url(#grid)"/>
+  
+  <!-- Terminal window -->
+  <rect x="80" y="120" width="480" height="320" rx="12" fill="#1a1a2e" stroke="url(#blueGrad)" stroke-width="2"/>
+  
+  <!-- Terminal header -->
+  <rect x="80" y="120" width="480" height="36" rx="12" fill="url(#blueGrad)"/>
+  <rect x="80" y="144" width="480" height="12" fill="url(#blueGrad)"/>
+  
+  <!-- Terminal dots -->
+  <circle cx="100" cy="138" r="5" fill="#ff5f56"/>
+  <circle cx="115" cy="138" r="5" fill="#ffbd2e"/>
+  <circle cx="130" cy="138" r="5" fill="#27ca3f"/>
+  
+  <!-- Terminal content lines -->
+  <rect x="100" y="180" width="180" height="6" fill="url(#blueGrad)" opacity="0.8"/>
+  <rect x="100" y="195" width="110" height="6" fill="#22c55e" opacity="0.8"/>
+  <rect x="100" y="210" width="250" height="6" fill="url(#blueGrad)" opacity="0.8"/>
+  <rect x="100" y="225" width="90" height="6" fill="#f59e0b" opacity="0.8"/>
+  <rect x="100" y="240" width="280" height="6" fill="#22c55e" opacity="0.8"/>
+  <rect x="100" y="255" width="130" height="6" fill="url(#blueGrad)" opacity="0.8"/>
+  <rect x="100" y="270" width="220" height="6" fill="#22c55e" opacity="0.8"/>
+  <rect x="100" y="285" width="70" height="6" fill="#f59e0b" opacity="0.8"/>
+  <rect x="100" y="300" width="160" height="6" fill="url(#blueGrad)" opacity="0.8"/>
+  <rect x="100" y="315" width="25" height="6" fill="url(#blueGrad)" opacity="0.8"/>
+  <rect x="130" y="315" width="10" height="6" fill="url(#blueGrad)" opacity="1"/>
+  
+  <!-- Lightning bolt -->
+  <path d="M480 200 L510 230 L495 230 L525 290 L495 260 L510 260 L480 200 Z" fill="url(#blueGrad)" filter="url(#glow)"/>
+  
+  <!-- Title text -->
+  <text x="600" y="180" font-family="JetBrains Mono, monospace" font-size="42" font-weight="800" fill="url(#blueGrad)" filter="url(#glow)">Domain Dash</text>
+  <text x="600" y="220" font-family="JetBrains Mono, monospace" font-size="20" font-weight="600" fill="#ffffff">Professional CLI Domain Monitoring</text>
+  
+  <!-- Feature bullets -->
+  <text x="600" y="270" font-family="JetBrains Mono, monospace" font-size="16" font-weight="500" fill="#b0b0b0">⚡ Enterprise-grade CLI tool</text>
+  <text x="600" y="295" font-family="JetBrains Mono, monospace" font-size="16" font-weight="500" fill="#b0b0b0">🛡️ Enhanced error handling</text>
+  <text x="600" y="320" font-family="JetBrains Mono, monospace" font-size="16" font-weight="500" fill="#b0b0b0">📊 Real-time TUI dashboard</text>
+  <text x="600" y="345" font-family="JetBrains Mono, monospace" font-size="16" font-weight="500" fill="#b0b0b0">🔍 Multi-provider checking</text>
+  
+  <!-- Website URL -->
+  <text x="600" y="390" font-family="JetBrains Mono, monospace" font-size="14" font-weight="400" fill="url(#blueGrad)">domain-dash.dev</text>
+</svg>
